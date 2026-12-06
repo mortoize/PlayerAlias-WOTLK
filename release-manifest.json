@@ -1,0 +1,42 @@
+{
+  "addon": "ElvUI_PlayerAlias",
+  "repository": "mortoize/PlayerAlias-WOTLK",
+  "version": "0.3.7-RC3",
+  "previous_version": "0.3.7-RC2",
+  "roots": [
+    "ElvUI_PlayerAlias"
+  ],
+  "main_toc": "ElvUI_PlayerAlias/ElvUI_PlayerAlias.toc",
+  "version_field": "Version",
+  "license_payload": "ElvUI_PlayerAlias/LICENSE",
+  "asset_name": "PlayerAlias-WOTLK-{version}.zip",
+  "files": {
+    "ElvUI_PlayerAlias/Chat.lua": "Source/ElvUI_PlayerAlias/Chat.lua",
+    "ElvUI_PlayerAlias/Core.lua": "Source/ElvUI_PlayerAlias/Core.lua",
+    "ElvUI_PlayerAlias/Display.lua": "Source/ElvUI_PlayerAlias/Display.lua",
+    "ElvUI_PlayerAlias/ElvUI_PlayerAlias.toc": "Source/ElvUI_PlayerAlias/ElvUI_PlayerAlias.toc",
+    "ElvUI_PlayerAlias/HelpLocale.lua": "Source/ElvUI_PlayerAlias/HelpLocale.lua",
+    "ElvUI_PlayerAlias/HelpWindow.lua": "Source/ElvUI_PlayerAlias/HelpWindow.lua",
+    "ElvUI_PlayerAlias/LICENSE": "LICENSE",
+    "ElvUI_PlayerAlias/Options.lua": "Source/ElvUI_PlayerAlias/Options.lua",
+    "ElvUI_PlayerAlias/README.txt": "Source/ElvUI_PlayerAlias/README.txt",
+    "ElvUI_PlayerAlias/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+  },
+  "tests": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_publication.py"
+    ],
+    [
+      "Development/test_public_aliases.py"
+    ]
+  ],
+  "ci_dependencies": [],
+  "dependency_addons": [],
+  "release_notes": "Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved."
+}
