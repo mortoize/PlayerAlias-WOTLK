@@ -1,6 +1,6 @@
 # PlayerAlias – magyar dokumentáció
 
-> A `0.3.8-RC6` verzió dokumentációja (RC előkiadás).
+> A `0.3.8-RC7` verzió dokumentációja (RC előkiadás).
 
 Az aktuális, fejezetekre bontott kézikönyv: [Magyar útmutató](huHU/README.md).
 
