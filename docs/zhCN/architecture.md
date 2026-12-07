@@ -1,0 +1,7 @@
+# 内存与ElvUI集成
+
+PlayerAlias更改传给ElvUI Chat的显示名称，同时保留原始玩家目标和GUID。它不替换消息正文中的名称，不建立第二份装备数据库，也不计算评分。
+
+短期后缀缓存最多保存48项，每项最长两秒。每秒最多进行八次缓存未命中的数据查询。因此聊天繁忙时，部分消息可能只显示名称。InspectData更新与名单变化可以使后缀失效。官员备注别名列表是独立的内存数据。
+
+其他ElvUI插件可使用ElvUI[1]:GetPlayerAlias(name, realm)或RegisterPlayerAliasCallback。通过相同函数引用调用UnregisterPlayerAliasCallback可取消注册。注册不会立即执行回调。共享表仅供读取；评分后缀与别名API是独立功能。

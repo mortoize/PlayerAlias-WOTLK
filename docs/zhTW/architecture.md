@@ -1,0 +1,7 @@
+# 記憶體與ElvUI整合
+
+PlayerAlias變更傳給ElvUI Chat的顯示名稱，同時保留原始玩家目標和GUID。它不替換訊息本文中的名稱，不建立第二份裝備資料庫，也不計算評分。
+
+短期後綴快取最多儲存48項，每項最長兩秒。每秒最多進行八次快取未命中的資料查詢。因此聊天繁忙時，部分訊息可能只顯示名稱。InspectData更新與名單變化可以使後綴失效。幹部註記別名清單是獨立的記憶體資料。
+
+其他ElvUI插件可使用ElvUI[1]:GetPlayerAlias(name, realm)或RegisterPlayerAliasCallback。透過相同函數參照呼叫UnregisterPlayerAliasCallback可取消註冊。註冊不會立即執行回呼。共用表僅供讀取；評分後綴與別名API是獨立功能。
