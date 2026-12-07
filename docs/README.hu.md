@@ -1,6 +1,6 @@
 # PlayerAlias – magyar dokumentáció
 
-> A helyi `0.3.8-RC5` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.3.7-RC3`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.3.8-RC6` verzió dokumentációja (RC előkiadás).
 
 Az aktuális, fejezetekre bontott kézikönyv: [Magyar útmutató](huHU/README.md).
 

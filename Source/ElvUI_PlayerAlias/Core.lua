@@ -449,11 +449,11 @@ SlashCmdList.ELVUIPLAYERALIAS = function(input)
         say(A.Translate("Alias list cleared. Use /palias refresh to load it again.","Aliaslista torolve. /palias refresh a visszatolteshez."))
     elseif command == "on" or command == "off" then
         A:SetEnabled(command == "on")
-        say("PlayerAlias: " .. (A:IsEnabled() and "BE" or "KI"))
+        say("PlayerAlias: " .. A.Translate(A:IsEnabled() and "Enabled" or "Disabled", A:IsEnabled() and "Bekapcsolva" or "Kikapcsolva"))
     elseif command == "lookup" and name ~= "" then
         say(name .. " -> " .. tostring(A:GetAlias(name)))
     else
-        say("Allapot: " .. A.status .. ", alt alias: " .. A.count .. ". /ec -> PlayerAlias; /palias refresh | cancel | clear | on | off | lookup Nev")
+        say(A.TextID("COMMAND_STATUS",A.StatusLabel and A.StatusLabel() or A.status,A.count))
         if A.uiError then say(A.Translate("ElvUI options refresh error: ","ElvUI-felulet frissitesi hiba: ") .. A.uiError) end
         if A.lastError then say(A.Translate("Last scan error: ","Legutobbi szkennelesi hiba: ") .. A.lastError) end
     end

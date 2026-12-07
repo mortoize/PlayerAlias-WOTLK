@@ -1,0 +1,46 @@
+{
+  "chapters": [
+    {
+      "id": "start"
+    },
+    {
+      "id": "resolution"
+    },
+    {
+      "id": "access"
+    },
+    {
+      "id": "fields"
+    },
+    {
+      "id": "metrics"
+    },
+    {
+      "id": "professions"
+    },
+    {
+      "id": "manual"
+    },
+    {
+      "id": "roster"
+    },
+    {
+      "id": "architecture"
+    },
+    {
+      "id": "commands"
+    }
+  ],
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ]
+}

@@ -22,6 +22,10 @@ local filter, page, pageSize = "", 1, 20
 local editName, editAlias, editFeedback, manualSelected = "", "", "", nil
 local lower = strlower or string.lower
 
+function A.StatusLabel()
+    return A.L(statusNames[A.status] or A.status)
+end
+
 function A:RefreshOptions()
     if not (E.Options and E.Options.args and E.Options.args.playerAlias) then return end
     -- ElvUI has a separate AceConfig registry; another addon's registry cannot
@@ -54,11 +58,11 @@ local function listText()
     local pages = math.max(1, math.ceil(#names / pageSize))
     page = math.max(1, math.min(page, pages))
     if #names == 0 then return A.L("Nincs megjeleníthető alias a jelenlegi szűréssel.") end
-    local lines = {"Találatok: " .. #names .. " | Oldal: " .. page .. "/" .. pages}
+    local lines = {A.TextID("RESULTS_PAGE",#names,page,pages)}
     for i = (page - 1) * pageSize + 1, math.min(page * pageSize, #names) do
         local name = names[i]
         lines[#lines + 1] = A:DisplayName(name) .. " (" .. A.records[name] .. ")"
-            .. (A.sources[name] == "manual" and "  [kézi]" or "")
+            .. (A.sources[name] == "manual" and A.TextID("MANUAL_MARKER") or "")
     end
     return table.concat(lines, "\n")
 end
@@ -109,7 +113,7 @@ function A:InsertOptions()
                 name = function()
                     local state = A:IsEnabled() and (A.L(statusNames[A.status] or A.status)) or A.L("Kikapcsolva")
                     return "\n" .. A.Translate("Status: ","Állapot: ") .. state .. "\n" .. A.Translate("Alt aliases: ","Alt aliasok: ") .. A.count
-                        .. " (automatikus: " .. A.automaticCount .. ", kézi: " .. A.manualCount .. ")"
+                        .. A.TextID("SOURCE_COUNTS",A.automaticCount,A.manualCount)
                         .. "\n" .. A.Translate("Guild members read: ","Beolvasott guildtagok: ") .. A.rosterCount
                         .. "\n" .. A.Translate("Officer Note access: ","Officer Note olvasása: ") .. (CanViewOfficerNote() and A.Translate("allowed","engedélyezett") or A.Translate("unavailable","nem elérhető"))
                         .. "\n" .. A.Translate("Chat integration: ","Chatillesztés: ") .. (A.chatHook and A.Translate("available","elérhető") or A.Translate("not found","nem található")) .. "\n"
@@ -200,7 +204,7 @@ function A:InsertOptions()
                             local ok, message = A:SetOverride(editName, editAlias)
                             if ok then
                                 manualSelected = A:Key(editName:match("^%s*(.-)%s*$"))
-                                editFeedback = "Mentve: " .. tostring(A:GetAlias(editName:match("^%s*(.-)%s*$")))
+                                editFeedback = A.TextID("SAVED_ALIAS",tostring(A:GetAlias(editName:match("^%s*(.-)%s*$"))))
                             else editFeedback = message end
                             A:RefreshOptions()
                         end,
@@ -212,7 +216,7 @@ function A:InsertOptions()
                             local entry = A:Overrides()[manualSelected]
                             if entry then A:RemoveOverride(entry.name) end
                             manualSelected, editName, editAlias = nil, "", ""
-                            editFeedback = "Kézi beállítás törölve; az automatikus kötés lép érvénybe, ha van."
+                            editFeedback = A.TextID("MANUAL_DELETED")
                             A:RefreshOptions()
                         end,
                     },
@@ -239,3 +243,10 @@ frame:SetScript("OnEvent", function()
     local plugin = LibStub and LibStub("LibElvUIPlugin-1.0", true)
     if plugin then plugin:RegisterPlugin(addonName, function() A:InsertOptions() end) end
 end)
+
+-- Shared guide navigation remains optional; PlayerAlias keeps its own reader.
+_G.ElvUI_PlayerAlias_DocumentationLocale=A.Locale
+A.Locale.SetSelection=function(_,value)return A.SetLanguage(value)end
+local guides=_G.MortoizeDocumentation or{addons={}}
+_G.MortoizeDocumentation=guides
+guides.addons.ElvUI_PlayerAlias={OpenHelp=function(_,topic)return A.OpenHelp(topic)end,SetSelection=function(_,v)if InCombatLockdown and InCombatLockdown()then return false end;return A.SetLanguage(v)end,Selection=function()return A.GetSelection()end}

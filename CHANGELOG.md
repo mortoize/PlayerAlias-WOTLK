@@ -1,3 +1,39 @@
+## 0.3.8-RC5 — local locale display fix
+
+## 0.3.8-RC6 — 2026-12-07
+
+Documentation and localization RC for original WoW 3.3.5a.
+
+- Ten selectable UI/help languages: enUS, deDE, frFR, esES, esMX, ruRU, koKR, zhCN, zhTW and huHU; enGB uses enUS. New installations follow the client language and manual choices persist.
+- Complete Markdown manuals and chapter-based help inside the native ElvUI /ec tree, with a language selector and cross-chapter search.
+- Language names follow the selected UI language and include stable locale codes. This avoids foreign-script-only labels in the selector.
+- Addon identities remain unchanged in every language. Hungarian retains English WoW names and established game terminology.
+- Buy Me a Coffee support link in the documentation and generated in-game guide: https://buymeacoffee.com/mortoize.
+- Existing character/guild data, native client locale, user font settings and integration ownership are preserved. No new automatic financial action is introduced.
+
+This remains an RC prerelease. Additional language catalogs contain machine translation and welcome native-speaker review. Asian-language content requires appropriate font coverage; readable language labels alone do not provide CJK/Hangul glyphs. Native renderer/combat/server acceptance is separate from offline CI. Close WoW, back up your own SavedVariables, install every addon folder from the ZIP, and restart the entire client. Do not copy someone else's WTF files.
+
+
+Language names follow the selected UI language and include ASCII locale IDs. Addon names and colored version headers retain their original English identity in every locale. No font/profile, GetLocale, protocol or SavedVariables change.
+
+## 0.3.8-RC4 — local documentation packaging
+
+Bundle all public root Markdown referenced by the manual. Repository source/license links remain usable from the installer. Previous unpublished candidate archives are retained. Runtime behavior is unchanged.
+
+# Unreleased local development
+
+## 0.3.8-RC3 — local, unpublished
+
+- Added all original WotLK client locales plus Hungarian, automatic client matching and manual selection.
+- Added complete multilingual Markdown guides and EC chapter/search readers.
+- Kept native data, player text, original dependencies and English WoW terminology in Hungarian.
+- Offline verification and local packages only; no GitHub publication or live deployment.
+
+- Ten selectable languages with automatic client-language default and retained legacy choices.
+- Versioned Markdown guides and generated EC help in all ten locales.
+- UTF-8-safe Hungarian/Cyrillic search; localized status and editing feedback.
+- No GitHub publication or live deployment in this work.
+
 # Changelog
 
 ## 0.3.7-RC3 — 2026-12-06

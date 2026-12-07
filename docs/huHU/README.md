@@ -1,6 +1,6 @@
 # PlayerAlias — Magyar
 
-> A helyi `0.3.8-RC5` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.3.7-RC3`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.3.8-RC6` verzió dokumentációja (RC előkiadás).
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 

@@ -1,6 +1,6 @@
 # PlayerAlias — 简体中文
 
-> 本文档对应本地开发版本 `0.3.8-RC5`。已发布的安装包仍为 `0.3.7-RC3`；此处介绍的新语言和帮助功能尚未包含在该下载中。
+> 版本 `0.3.8-RC6` 文档（RC 预发布版本）。
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 

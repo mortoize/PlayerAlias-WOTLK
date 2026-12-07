@@ -1,6 +1,6 @@
 # PlayerAlias — 한국어
 
-> 로컬 개발 버전 `0.3.8-RC5`의 문서입니다. 공개 설치 파일은 여전히 `0.3.7-RC3`이며, 여기에 설명된 새로운 언어 및 도움말 기능은 해당 파일에 아직 포함되지 않았습니다.
+> 버전 `0.3.8-RC6` 문서 (RC 사전 출시 버전).
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 

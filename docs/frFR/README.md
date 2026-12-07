@@ -1,6 +1,6 @@
 # PlayerAlias — Français
 
-> Documentation de la version de développement locale `0.3.8-RC5`. Le programme publié reste `0.3.7-RC3` ; les nouvelles fonctions de langue et d’aide décrites ici ne sont pas encore incluses dans ce téléchargement.
+> Documentation de la version `0.3.8-RC6` (préversion RC).
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 

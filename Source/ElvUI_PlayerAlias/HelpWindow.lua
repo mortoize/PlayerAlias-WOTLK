@@ -136,7 +136,7 @@ local function page(id)
     for _,p in ipairs(A.HelpPages()) do if p.id==id then return p end end
 end
 local function matches(p)
-    return p and (state.query=="" or (p.title.."\n"..p.text):lower():find(state.query:lower(),1,true)~=nil)
+    return p and (state.query=="" or A.Locale:Contains(p.title.."\n"..p.text,state.query))
 end
 function A.HelpTopic()
     if matches(page(state.topic)) then return state.topic end
@@ -174,8 +174,8 @@ function A.BuildHelpOptions()
         local function selected() return page(id or A.HelpTopic()) end
         return {
             sectionSearch=A.ConfigSection(text("Language and search","Nyelv és keresés"),1,{
-                language={type="select",order=1,name=text("Language","Nyelv"),values={en="English",hu="Magyar"},
-                    sorting={"en","hu"},get=A.GetLanguage,set=function(_,value) A.SetLanguage(value);selectHelp(id) end},
+                language={type="select",order=1,name=text("Language","Nyelv"),values=function() return A.Locale:Values() end,
+                    sorting=A.Locale.order,get=A.GetSelection,set=function(_,value) A.SetLanguage(value);selectHelp(id) end},
                 search={type="input",order=2,width="double",name=text("Search topics","Témák keresése"),
                     get=function() return state.query end,set=function(_,value) state.query=value;selectHelp(id);notify() end},
             }),
