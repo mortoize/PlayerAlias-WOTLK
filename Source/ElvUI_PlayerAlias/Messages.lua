@@ -1,7 +1,12 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local _,A=...
 local L=A.Locale
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Aliases in chat",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Aliases must be 1–64 bytes and cannot contain control characters or |.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Alias list cleared",
@@ -80,8 +85,8 @@ L.catalogs["enUS"]={
  ["UNAVAILABLE_BA691B"]="unavailable",
  ["WAITING_FOR_GUILD_DATA_206377"]="Waiting for guild data",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Waiting for manual scan",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Aliasok a chatben",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Az alias 1-64 bájt lehet, vezérlőjel és | nélkül.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Aliaslista törölve",
@@ -160,8 +165,8 @@ L.catalogs["huHU"]={
  ["UNAVAILABLE_BA691B"]="nem elérhető",
  ["WAITING_FOR_GUILD_DATA_206377"]="Guildadatokra vár",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Kézi szkennelésre vár",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Aliase im Chat",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Aliase müssen 1–64 Bytes lang sein und dürfen keine Steuerzeichen oder | enthalten.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Aliasliste geleert",
@@ -240,8 +245,8 @@ L.catalogs["deDE"]={
  ["UNAVAILABLE_BA691B"]="nicht verfügbar",
  ["WAITING_FOR_GUILD_DATA_206377"]="Warte auf Gildendaten",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Warte auf manuelle Suche",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Alias dans le chat",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Les alias doivent faire de 1 à 64 octets, sans caractères de contrôle ni |.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Liste des alias vidée",
@@ -320,8 +325,8 @@ L.catalogs["frFR"]={
  ["UNAVAILABLE_BA691B"]="indisponible",
  ["WAITING_FOR_GUILD_DATA_206377"]="En attente des données de guilde",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="En attente d’une analyse manuelle",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Alias en el chat",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Los alias deben ocupar de 1 a 64 bytes y no pueden contener caracteres de control ni |.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Lista de alias vaciada",
@@ -400,8 +405,8 @@ L.catalogs["esES"]={
  ["UNAVAILABLE_BA691B"]="no disponible",
  ["WAITING_FOR_GUILD_DATA_206377"]="Esperando datos de hermandad",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Esperando exploración manual",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Alias en el chat",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Los alias deben ocupar de 1 a 64 bytes y no pueden contener caracteres de control ni |.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Lista de alias vaciada",
@@ -480,8 +485,8 @@ L.catalogs["esMX"]={
  ["UNAVAILABLE_BA691B"]="no disponible",
  ["WAITING_FOR_GUILD_DATA_206377"]="Esperando datos de hermandad",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Esperando exploración manual",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="Псевдонимы в чате",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="Псевдоним должен занимать 1–64 байта и не содержать управляющих символов или |.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="Список псевдонимов очищен",
@@ -560,8 +565,8 @@ L.catalogs["ruRU"]={
  ["UNAVAILABLE_BA691B"]="недоступно",
  ["WAITING_FOR_GUILD_DATA_206377"]="Ожидание данных гильдии",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="Ожидание ручного сканирования",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="대화창 별칭",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="별칭은 1–64바이트여야 하며 제어 문자나 |를 포함할 수 없습니다.",
  ["ALIAS_LIST_CLEARED_90DD5A"]="별칭 목록 비움",
@@ -640,8 +645,8 @@ L.catalogs["koKR"]={
  ["UNAVAILABLE_BA691B"]="사용 불가",
  ["WAITING_FOR_GUILD_DATA_206377"]="길드 정보 대기 중",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="수동 검색 대기 중",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="聊天别名",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="别名必须为1–64字节，且不能包含控制字符或 |。",
  ["ALIAS_LIST_CLEARED_90DD5A"]="别名列表已清空",
@@ -720,8 +725,8 @@ L.catalogs["zhCN"]={
  ["UNAVAILABLE_BA691B"]="不可用",
  ["WAITING_FOR_GUILD_DATA_206377"]="等待公会数据",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="等待手动扫描",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ALIASES_IN_CHAT_BB43E1"]="聊天別名",
  ["ALIASES_MUST_BE_1_64_BYTES_AND_CANNOT_CONTAIN_CONTROL_C_0231F8"]="別名必須為1–64位元組，且不能包含控制字元或 |。",
  ["ALIAS_LIST_CLEARED_90DD5A"]="別名清單已清空",
@@ -800,7 +805,7 @@ L.catalogs["zhTW"]={
  ["UNAVAILABLE_BA691B"]="無法使用",
  ["WAITING_FOR_GUILD_DATA_206377"]="等待公會資料",
  ["WAITING_FOR_MANUAL_SCAN_D504AF"]="等待手動掃描",
-}
+} end
 L.englishIndex={
  [" (automatic: %d, manual: %d)"]="SOURCE_COUNTS",
  [" [manual]"]="MANUAL_MARKER",

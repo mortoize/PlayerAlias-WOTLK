@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: ElvUI_PlayerAlias - Documentation
+## Version: 0.3.8-RC8
+## Dependencies: ElvUI_PlayerAlias
+## LoadOnDemand: 1
+GuideData.lua

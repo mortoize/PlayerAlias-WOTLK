@@ -180,3 +180,12 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/ElvUI_PlayerAlias_Documentation/
+!/Source/ElvUI_PlayerAlias_Documentation/ElvUI_PlayerAlias_Documentation.toc
+!/Source/ElvUI_PlayerAlias_Documentation/GuideData.lua

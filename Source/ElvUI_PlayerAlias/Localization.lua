@@ -123,11 +123,11 @@ function A.SetLanguage(value)
  if A.RefreshOptions then A:RefreshOptions() end
  return true
 end
-function A.HelpPages()
+function A.HelpPages(metadataOnly)
  local pages={};local language=L:Language()
  for _,id in ipairs(A.Guide.order) do
   local p=A.Guide.locales[language][id] or A.Guide.locales.enUS[id]
-  pages[#pages+1]={id=id,title=p.title,text=p.text}
+  pages[#pages+1]={id=id,title=p.title,text=not metadataOnly and p.text or nil}
  end
  return pages
 end

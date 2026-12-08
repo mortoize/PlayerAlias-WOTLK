@@ -132,15 +132,15 @@ function A:DecorateConfiguration(root)
 end
 
 local state={query="",topic=nil}
-local function page(id)
-    for _,p in ipairs(A.HelpPages()) do if p.id==id then return p end end
+local function page(id,body)
+    for _,p in ipairs(A.HelpPages(not body and state.query=="")) do if p.id==id then return p end end
 end
 local function matches(p)
     return p and (state.query=="" or A.Locale:Contains(p.title.."\n"..p.text,state.query))
 end
 function A.HelpTopic()
     if matches(page(state.topic)) then return state.topic end
-    for _,p in ipairs(A.HelpPages()) do if matches(p) then return p.id end end
+    for _,p in ipairs(A.HelpPages(state.query=="")) do if matches(p) then return p.id end end
     return "noResults"
 end
 local function selectHelp(id)
@@ -166,12 +166,13 @@ function A:OpenElvUIHelp()
     return false
 end
 function A.OpenHelp(topic)
+    if A.Locale.guideState=="error"then A.Locale.guideState="not-ready"end
     state.query="";state.topic=page(topic) and topic or state.topic
     return A:OpenElvUIHelp()
 end
 function A.BuildHelpOptions()
     local function reader(id)
-        local function selected() return page(id or A.HelpTopic()) end
+        local function selected() return page(id or A.HelpTopic(),true) end
         return {
             sectionSearch=A.ConfigSection(text("Language and search","Nyelv és keresés"),1,{
                 language={type="select",order=1,name=text("Language","Nyelv"),values=function() return A.Locale:Values() end,
@@ -189,7 +190,7 @@ function A.BuildHelpOptions()
         }
     end
     local args=reader()
-    for order,p in ipairs(A.HelpPages()) do
+    for order,p in ipairs(A.HelpPages(true)) do
         local id=p.id
         args[id]={type="group",childGroups="tree",order=order,name=function() return page(id).title end,
             hidden=function() return not matches(page(id)) end,args=reader(id)}

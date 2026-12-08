@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from lazy_localization import split_runtime
 import json
 import re
 from pathlib import Path
@@ -83,7 +84,7 @@ def compile_files(root: Path = ROOT, allow_incomplete: bool = False) -> dict[str
         guide.append('}')
     if missing and not allow_incomplete:
         raise ValueError('Untranslated guide chapters: ' + ', '.join(missing))
-    return {'Messages.lua': '\n'.join(lines) + '\n', 'Guide.lua': '\n'.join(guide) + '\n'}
+    return split_runtime({'Messages.lua': '\n'.join(lines) + '\n', 'Guide.lua': '\n'.join(guide) + '\n'}, 'ElvUI_PlayerAlias', root)
 
 
 def main() -> None:
@@ -97,6 +98,7 @@ def main() -> None:
             if not path.exists() or path.read_text('utf-8') != text:
                 raise ValueError('Generated file is stale: ' + name)
         else:
+            path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(text, 'utf-8', newline='\n')
     print('Localization generated files are current' if args.check else 'Localization generated files updated')
 

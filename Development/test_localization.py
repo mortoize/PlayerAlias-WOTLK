@@ -45,6 +45,12 @@ def runtime(client: str = 'enUS', selection: str | None = None, complete: bool =
     vm.globals().clientLocale = client
     vm.globals().ElvUI_PlayerAliasLanguage = selection
     load = vm.eval('function(s)return assert(loadstring(s))("ElvUI_PlayerAlias",A)end')
+    def load_documentation(name):
+        vm.execute('documentationLoads=(documentationLoads or 0)+1')
+        path=SOURCE.parent/str(name)/'GuideData.lua'
+        if not path.is_file():return False,'MISSING'
+        vm.execute(path.read_text('utf-8-sig'));return True
+    vm.globals().LoadAddOn=load_documentation
     names = ['Localization.lua', 'Messages.lua', 'Guide.lua']
     if complete:
         names = [s.strip() for s in (SOURCE / 'ElvUI_PlayerAlias.toc').read_text('utf-8-sig').splitlines() if s.strip() and not s.startswith('#')]
@@ -182,16 +188,18 @@ class DocumentationCompilerTests(unittest.TestCase):
             path = Path(directory)
             self.fixture(path)
             generated = compile_files(path)
-            self.assertEqual({'Messages.lua', 'Guide.lua'}, set(generated))
+            self.assertTrue({'Messages.lua','Guide.lua','../ElvUI_PlayerAlias_Documentation/GuideData.lua'}.issubset(generated))
             vm = LuaRuntime(unpack_returned_tuples=True)
             vm.execute('A={Locale={catalogs={}}}')
             load = vm.eval('function(s)assert(loadstring(s))("ElvUI_PlayerAlias",A)end')
-            for text in generated.values():
-                load(text)
+            for name,text in generated.items():
+                if name.endswith('.lua'):load(text)
             self.assertEqual(['first'], list(vm.globals().A.Guide['order'].values()))
             for code in LOCALES:
                 expected = {'title': 'First ' + code, 'text': 'Use bold and code.\n\n|cffd7b56dNext|r\n\nLink (https://example.com)\n\nLocale: ' + code}
-                self.assertEqual(expected, dict(vm.globals().A.Guide['locales'][code]['first']))
+                page=vm.globals().A.Guide['locales'][code]['first']
+                self.assertEqual(expected['text'],page['text'])
+                self.assertEqual(expected, dict(page))
                 self.assertEqual({'TEST_VALUE': code + ': Value: %s'}, dict(vm.globals().A.Locale['catalogs'][code]))
             self.assertEqual({'enUS: Value: %s': 'TEST_VALUE'}, dict(vm.globals().A.Locale['englishIndex']))
 
