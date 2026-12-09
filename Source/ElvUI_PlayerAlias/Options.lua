@@ -79,7 +79,7 @@ end
 
 function A:InsertOptions()
     E.Options.args.playerAlias = {
-        type = "group", name = "Mortoize's |cffd7b56dPlayer|r|cff76b8e7Alias|r", order = 95,
+        type = "group", name = "|cff76b8e7Mortoize's|r |cffd7b56dPlayerAlias|r", order = 95,
         args = {
             intro = {
                 type = "description", order = 1,

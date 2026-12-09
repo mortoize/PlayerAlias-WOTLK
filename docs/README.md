@@ -1,6 +1,6 @@
 # PlayerAlias documentation
 
-> Documentation for version `0.3.8-RC7` (RC prerelease).
+> Documentation for version `0.3.9` (stable release).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

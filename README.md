@@ -2,7 +2,7 @@
 
 # Mortoize's PlayerAlias
 
-[![CI](https://github.com/mortoize/PlayerAlias-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/PlayerAlias-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/PlayerAlias-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/PlayerAlias-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
+[![CI](https://github.com/mortoize/PlayerAlias-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/PlayerAlias-WOTLK/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/mortoize/PlayerAlias-WOTLK?label=release&style=flat)](https://github.com/mortoize/PlayerAlias-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
 [![GitHub issues](https://img.shields.io/github/issues/mortoize/PlayerAlias-WOTLK?style=flat)](https://github.com/mortoize/PlayerAlias-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
@@ -14,7 +14,7 @@
 
 **Show familiar player aliases with controlled name fields and optional character context.**
 
-[Download RC](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.8-RC7/PlayerAlias-WOTLK-0.3.8-RC7.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/PlayerAlias-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.9/PlayerAlias-WOTLK-0.3.9.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/PlayerAlias-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -39,9 +39,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [PlayerAlias-WOTLK-0.3.8-RC7.zip](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.8-RC7/PlayerAlias-WOTLK-0.3.8-RC7.zip)
+**Download the installable ZIP:** [PlayerAlias-WOTLK-0.3.9.zip](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.9/PlayerAlias-WOTLK-0.3.9.zip)
 
-Current version: **0.3.8-RC7** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/PlayerAlias-WOTLK/releases/tag/v0.3.8-RC7). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current version: **0.3.9** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/PlayerAlias-WOTLK/releases/tag/v0.3.9). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
@@ -52,6 +52,7 @@ Required dependencies: **ElvUI**. Install their matching original-WotLK versions
 <summary>Included addon folders</summary>
 
 - `ElvUI_PlayerAlias`
+- `ElvUI_PlayerAlias_Documentation`
 
 </details>
 
@@ -85,7 +86,3 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-### Local performance RC 0.3.8-RC8
-
-This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `ElvUI_PlayerAlias_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.

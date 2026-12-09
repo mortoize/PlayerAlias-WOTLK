@@ -68,6 +68,7 @@ end
 -- and all translations live in the generated catalog; user text is never scanned.
 function L:Text(english,hungarian,language)
  if self:IsAddonTitle(english)then return english end
+ if self:Resolve(language or self:Selection())=="huHU"and self.hungarianGameTerms and self.hungarianGameTerms[english]then return english end
  local key=self.englishIndex[english]
  if key then return self:TextID(key,language) end
  if self:Resolve(language or self:Selection())=="huHU" and type(hungarian)=="string" then return hungarian end
@@ -131,3 +132,7 @@ function A.HelpPages(metadataOnly)
  end
  return pages
 end
+
+-- Exact game terms are static UI vocabulary, never a user-text filter.
+L.hungarianGameTerms=L.hungarianGameTerms or{}
+for _,term in ipairs({"Agility","Alt","Armor Penetration","Armor penetration","Attack power","Block","Block rating","Block value","Buff","Build","Class","Cooldown","Critical strike rating","DPS","Debuff","Defense","Defense rating","Dodge","Dodge rating","Dungeon","Enchant","Expertise","Expertise rating","Glyph","Guild","Guild Note","Haste","Haste rating","Healer","Hit","Hit rating","Intellect","Loot","Main","Mana / 5 sec","Melee","Officer","Officer Note","Parry","Parry rating","Party","Premade","Quest","Raid","Ranged","Resilience","Spec","Spell","Spell power","Spellbook","Spirit","Stamina","Strength","Talent","Tank","agility","alt","armor penetration","attack power","block","block rating","block value","buff","build","class","cooldown","critical strike rating","debuff","defense","defense rating","dodge","dodge rating","dps","dungeon","enchant","expertise","expertise rating","glyph","guild","guild note","haste","haste rating","healer","hit","hit rating","intellect","loot","main","mana / 5 sec","melee","officer","officer note","parry","parry rating","party","premade","quest","raid","ranged","resilience","spec","spell","spell power","spellbook","spirit","stamina","strength","talent","tank"})do L.hungarianGameTerms[term]=true end

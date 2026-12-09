@@ -1,6 +1,6 @@
 # PlayerAlias — Русский
 
-> Документация версии `0.3.8-RC7` (предварительный выпуск RC).
+> Документация версии `0.3.9` (стабильный выпуск).
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 
