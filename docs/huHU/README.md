@@ -1,6 +1,6 @@
 # PlayerAlias — Magyar
 
-> Documentation for version `0.3.10-RC1` (RC prerelease).
+> A `0.3.10-RC1` verzió dokumentációja (RC előzetes kiadás).
 
 [English](../enUS/README.md) | [PlayerAlias — Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 

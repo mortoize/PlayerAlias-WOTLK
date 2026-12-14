@@ -1,6 +1,6 @@
 # PlayerAlias — 繁體中文
 
-> Documentation for version `0.3.10-RC1` (RC prerelease).
+> 版本 `0.3.10-RC1` 文件（RC 預先發行版本）。
 
 [English](../enUS/README.md) | [Magyar](../huHU/README.md) | [Deutsch](../deDE/README.md) | [Français](../frFR/README.md) | [Español (España)](../esES/README.md) | [Español (Latinoamérica)](../esMX/README.md) | [Русский](../ruRU/README.md) | [한국어](../koKR/README.md) | [简体中文](../zhCN/README.md) | [繁體中文](../zhTW/README.md)
 
