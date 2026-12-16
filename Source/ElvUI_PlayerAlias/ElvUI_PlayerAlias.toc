@@ -1,8 +1,9 @@
+## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dPlayerAlias|r
 ## Notes: Character (Main) names from guild officer notes, shared with ElvUI.
 ## Author: Mortoize
-## Version: 0.3.10-RC1
+## Version: 0.3.11-RC1
 ## Dependencies: ElvUI
 ## OptionalDeps: ElvUI_InspectData, ElvUI_GearLens, ElvUI_GRM
 ## SavedVariablesPerCharacter: ElvUIPlayerAliasDB

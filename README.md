@@ -14,7 +14,7 @@
 
 **Show familiar player aliases with controlled name fields and optional character context.**
 
-[Download](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.10-RC1/PlayerAlias-WOTLK-0.3.10-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/PlayerAlias-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.11-RC1/PlayerAlias-WOTLK-0.3.10-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/PlayerAlias-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -86,3 +86,5 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+ElvUI7 feature candidate: see [required versions and upgrade/downgrade instructions](COMPATIBILITY.md). Native acceptance is pending.

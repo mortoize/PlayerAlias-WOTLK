@@ -36,7 +36,7 @@ def runtime(client: str = 'enUS', selection: str | None = None, complete: bool =
             function f:SetScript(kind,callback)self.scripts[kind]=callback end
             frames[#frames+1]=f;return f
         end
-        function E:ToggleOptionsUI()
+        function E:MortoizeOpenOptions()
             self.toggleCount=(self.toggleCount or 0)+1
             self.Libs.AceConfigDialog={OpenFrames={ElvUI={}},SelectGroup=function(_,...)E.lastGroup={...}end}
         end
