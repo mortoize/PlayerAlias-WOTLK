@@ -28,6 +28,8 @@ class AliasPages(unittest.TestCase):
    v.execute((ROOT/'Source/ElvUI_PlayerAlias/AliasList.lua').read_text('utf-8-sig'),'ElvUI_PlayerAlias',v.globals().A)
    v.execute('''
     local kind=A:AliasListControl();local widget=GUI:Create(kind)
+    -- Original-client sliders expose EnableMouse, not the Button enable API.
+    widget.scrollbar.Disable=false;widget.scrollbar.Enable=false
     local viewport=CreateFrame('Frame',nil,UIParent);viewport:SetHeight(500)
     local parent=CreateFrame('Frame',nil,UIParent);parent.obj={type='ScrollFrame',scrollframe=viewport}
     parent:SetHeight(9000) -- layout content height must not feed back into widget size
@@ -70,6 +72,8 @@ class AliasPages(unittest.TestCase):
     local row=widget.rows[1];row:GetScript('OnEnter')(row);assert(GameTooltip:GetOwner()==row)
     widget:MoveScroll(-1);assert(widget.rows[1].key=='Character03'and not GameTooltip:IsShown())
     widget.scrollbar:SetValue(100);assert(widget.offset==16 and widget.rows[4].key=='Character20')
+    widget:SetDisabled(true);widget:MoveScroll(1);assert(widget.offset==16 and not widget.scrollbar:IsMouseEnabled())
+    widget:SetDisabled(false);assert(widget.scrollbar:IsMouseEnabled())
     widget:SetValue('Character01');assert(selected==nil) -- scrolling never changes selection
     local clipped=widget.rows[5];assert(not clipped:IsShown()and clipped.key==nil)
     clipped:GetScript('OnClick')(clipped);clipped:GetScript('OnEnter')(clipped);assert(selected==nil and not GameTooltip:IsShown())

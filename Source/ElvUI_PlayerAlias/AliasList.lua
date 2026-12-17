@@ -82,7 +82,8 @@ function A:AliasListControl()
     end
     for i=self.capacity+1,#self.rows do local row=self.rows[i];hideTooltip(row);row.key=nil;row:Hide();row:Disable();row:EnableMouse(false)end
     self.updatingBar=true;bar:SetMinMaxValues(0,self.maximum);bar:SetValue(self.offset);self.updatingBar=nil
-    if self.maximum>0 then bar:Show();if self.disabled then bar:Disable()else bar:Enable()end else bar:Hide()end
+    bar:EnableMouse(not self.disabled)
+    if self.maximum>0 then bar:Show()else bar:Hide()end
    end
    function widget:Reflow()
     if self.reflowing then return end
@@ -120,6 +121,7 @@ function A:AliasListControl()
    function widget:OnWidthSet()self:FitHeight();self:Reflow()end
    function widget:OnHeightSet()self:Reflow()end
    function widget:MoveScroll(delta)
+    if self.disabled then return end
     self.offset=self.offset-delta*2;self:RefreshRows()
    end
    function widget:SetList(values,sorting)
@@ -147,7 +149,7 @@ function A:AliasListControl()
     bar:Hide()
    end
    frame:SetScript('OnShow',function()widget:FitHeight();widget:Reflow()end)
-   bar:SetScript('OnValueChanged',function(_,value)if not widget.updatingBar then widget.offset=value;widget:RefreshRows()end end)
+   bar:SetScript('OnValueChanged',function(_,value)if not widget.updatingBar and not widget.disabled then widget.offset=value;widget:RefreshRows()end end)
    for _,target in ipairs({viewport,bar})do target:EnableMouseWheel(true);target:SetScript('OnMouseWheel',function(_,delta)widget:MoveScroll(delta)end)end
    return gui:RegisterAsWidget(widget)
   end,2)

@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_PlayerAlias",
   "repository": "mortoize/PlayerAlias-WOTLK",
-  "version": "0.3.12-RC2",
-  "previous_version": "0.3.12-RC1",
+  "version": "0.3.12-RC3",
+  "previous_version": "0.3.12-RC2",
   "roots": [
     "ElvUI_PlayerAlias",
     "ElvUI_PlayerAlias_Documentation"

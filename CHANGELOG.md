@@ -1,3 +1,8 @@
+## 0.3.12-RC3 - 2026-12-17
+
+- Use original-client Slider EnableMouse semantics and keep disabled wheel/drag changes inactive.
+- Includes the visible-slot, resize, scrollbar and tooltip fixes from RC2.
+
 ## 0.3.12-RC2 - 2026-12-17
 
 - Fix Loaded aliases resizing through the real AceGUI OnWidthSet/OnHeightSet callbacks.

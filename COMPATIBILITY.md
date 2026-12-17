@@ -39,3 +39,5 @@ SavedVariables owners, GUID/snapshot freshness, inspect/score/Note guards, proto
 ## Loaded aliases viewport correction - 0.3.12-RC2
 
 Reviewed with core 2026.12.17-Mortoize-RC5 / 9ef2356d11283779c9fab5583c4fa99e3319e268. The list uses AceGUI resize callbacks and the native outer viewport height, not auto-sized content height. Visible slots alone have active keys/buttons; no partial bottom row or invisible hit region. Native scrollbar/wheel scrolling does not select or delete an alias. Pool release hides only its own tooltip. No SavedVariables/API/protocol/inspect/Note change. Native cursor/font/resize acceptance remains separate from the actual AceGUI/Flow/ZIP checks.
+
+RC3 retains the RC2 layout and uses original-client Slider EnableMouse semantics; no Button-only Enable/Disable methods are assumed. Disabled scroll input is inert.

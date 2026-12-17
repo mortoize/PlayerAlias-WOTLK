@@ -1,4 +1,4 @@
-> Current development candidate: `0.3.12-RC2`, reviewed with ElvUI `2026.12.17-Mortoize-RC5`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+> Current development candidate: `0.3.12-RC3`, reviewed with ElvUI `2026.12.17-Mortoize-RC5`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
 
 <div align="center">
 
