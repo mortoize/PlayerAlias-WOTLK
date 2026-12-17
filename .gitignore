@@ -209,3 +209,7 @@
 # Mandatory shared Lua 5.1/LuaJIT compatibility checks.
 !/Development/lua_compat.py
 !/Development/test_lua_compat.py
+
+!/Development/test_ec_navigation.py
+!/Development/test_ec_pages.py
+!/Source/ElvUI_PlayerAlias/AliasList.lua

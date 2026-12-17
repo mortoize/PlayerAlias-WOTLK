@@ -947,6 +947,54 @@
       "zhCN": "状态：%s，小号别名：%d。/ec -> PlayerAlias；/palias refresh | cancel | clear | on | off | lookup 名称",
       "zhTW": "狀態：%s，分身別名：%d。/ec -> PlayerAlias；/palias refresh | cancel | clear | on | off | lookup 名稱",
       "esMX": "Estado: %s, alias secundarios: %d. /ec -> PlayerAlias; /palias refresh | cancel | clear | on | off | lookup Nombre"
+    },
+    "ALIAS_LIST_CHARACTER": {
+      "enUS": "Character",
+      "huHU": "Karakter",
+      "deDE": "Charakter",
+      "frFR": "Personnage",
+      "esES": "Personaje",
+      "esMX": "Personaje",
+      "ruRU": "Персонаж",
+      "koKR": "캐릭터",
+      "zhCN": "角色",
+      "zhTW": "角色"
+    },
+    "ALIAS_LIST_SOURCE": {
+      "enUS": "Source",
+      "huHU": "Forrás",
+      "deDE": "Quelle",
+      "frFR": "Source",
+      "esES": "Origen",
+      "esMX": "Origen",
+      "ruRU": "Источник",
+      "koKR": "출처",
+      "zhCN": "来源",
+      "zhTW": "來源"
+    },
+    "ALIAS_LIST_MANUAL": {
+      "enUS": "Manual",
+      "huHU": "Kézi",
+      "deDE": "Manuell",
+      "frFR": "Manuel",
+      "esES": "Manual",
+      "esMX": "Manual",
+      "ruRU": "Вручную",
+      "koKR": "수동",
+      "zhCN": "手动",
+      "zhTW": "手動"
+    },
+    "ALIAS_LIST_AUTOMATIC": {
+      "enUS": "Automatic",
+      "huHU": "Automatikus",
+      "deDE": "Automatisch",
+      "frFR": "Automatique",
+      "esES": "Automático",
+      "esMX": "Automático",
+      "ruRU": "Автоматически",
+      "koKR": "자동",
+      "zhCN": "自动",
+      "zhTW": "自動"
     }
   }
 }

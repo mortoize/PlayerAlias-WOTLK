@@ -48,8 +48,10 @@ end
 local function aliasValues()
     local values = {}
     local names = filteredNames()
-    for _, name in ipairs(names) do values[name] = A:DisplayName(name) .. " (" .. A.records[name] .. ")" end
-    if not selected or not values[selected] then selected = names[1] end
+    local pages=math.max(1,math.ceil(#names/pageSize));page=math.max(1,math.min(page,pages))
+    for i=(page-1)*pageSize+1,math.min(page*pageSize,#names) do
+        local name=names[i];values[name]=A:DisplayName(name).." ("..A.records[name]..")"
+    end
     return values
 end
 
@@ -58,13 +60,7 @@ local function listText()
     local pages = math.max(1, math.ceil(#names / pageSize))
     page = math.max(1, math.min(page, pages))
     if #names == 0 then return A.L("Nincs megjeleníthető alias a jelenlegi szűréssel.") end
-    local lines = {A.TextID("RESULTS_PAGE",#names,page,pages)}
-    for i = (page - 1) * pageSize + 1, math.min(page * pageSize, #names) do
-        local name = names[i]
-        lines[#lines + 1] = A:DisplayName(name) .. " (" .. A.records[name] .. ")"
-            .. (A.sources[name] == "manual" and A.TextID("MANUAL_MARKER") or "")
-    end
-    return table.concat(lines, "\n")
+    return A.TextID("RESULTS_PAGE",#names,page,pages)
 end
 
 local function manualValues()
@@ -147,24 +143,25 @@ function A:InsertOptions()
                     previous = {
                         type = "execute", order = 0.2, name = "Előző oldal",
                         disabled = function() return page <= 1 end,
-                        func = function() page = math.max(1, page - 1) end,
+                        func = function() page = math.max(1, page - 1); selected=nil end,
                     },
                     next = {
                         type = "execute", order = 0.3, name = "Következő oldal",
                         disabled = function() return page * pageSize >= #filteredNames() end,
-                        func = function() page = page + 1 end,
+                        func = function() page = page + 1; selected=nil end,
                     },
                     alias = {
-                        type = "select", order = 1, name = "Karakter (main)", width = "double",
+                        type = "select", order = 0.15, name = "Karakter (main)", width = "full",
+                        dialogControl = A.AliasListControl and A:AliasListControl(),
                         values = aliasValues,
-                        get = function() aliasValues(); return selected end,
-                        set = function(_, value) selected = value end,
+                        get = function() return selected end,
+                        set = function(_, value) if aliasValues()[value] then selected = value end end,
                     },
                     remove = {
                         type = "execute", order = 2, name = "Kijelölt alias törlése",
                         desc = "Ideiglenesen elrejti a kijelölt kötést. Újraszkenneléskor visszakerülhet. A mentett kézi beállítást az Egyedi aliasok résznél lehet végleg törölni.",
-                        disabled = function() return not (selected and A.records[selected]) end,
-                        func = function() A:RemoveAlias(selected); selected = nil end,
+                        disabled = function() return not (selected and A.records[selected] and aliasValues()[selected]) end,
+                        func = function() if selected and aliasValues()[selected] then A:RemoveAlias(selected) end; selected = nil end,
                     },
                     info = {
                         type = "description", order = 3,
@@ -233,6 +230,8 @@ function A:InsertOptions()
     end
     group("general","Display","Megjelenítés",0,{"intro","enabled","chat"})
     group("scan","Guild scan and status","Guildszkennelés és állapot",4,{"scanOnLogin","status","refresh","cancel","clear"})
+    root.childGroups="tree"
+    for _,key in ipairs({"general","display","scan","manage","custom"}) do root.args[key].inline=false end
     A.LocalizeOptions(E.Options.args.playerAlias)
     A:DecorateConfiguration(E.Options.args.playerAlias)
 end
