@@ -34,3 +34,8 @@ This is a feature-branch test candidate, not an accepted stable release.
 Reviewed with Mortoize ElvUI 7.01, `2026.12.17-Mortoize-RC4`, source `690863b950af8e8dbc40f799b5273ffed6795882`. Install all three ElvUI roots from the same package. `optionsNavigation=1` is optional: deep routes retain the product tree; absent/partial core uses the original native route. Release labels are not runtime compatibility gates. Six non-inline tree pages and a clipped, single-select alias list preserve explicit selection, paging and deletion guards.
 
 SavedVariables owners, GUID/snapshot freshness, inspect/score/Note guards, protocols and native operational panels are unchanged. Missing optional partners do not authorize a replacement data owner. Offline Lua5.1/LuaJIT and installer checks are separate from pending native font/scale/combat acceptance.
+
+
+## Loaded aliases viewport correction - 0.3.12-RC2
+
+Reviewed with core 2026.12.17-Mortoize-RC5 / 9ef2356d11283779c9fab5583c4fa99e3319e268. The list uses AceGUI resize callbacks and the native outer viewport height, not auto-sized content height. Visible slots alone have active keys/buttons; no partial bottom row or invisible hit region. Native scrollbar/wheel scrolling does not select or delete an alias. Pool release hides only its own tooltip. No SavedVariables/API/protocol/inspect/Note change. Native cursor/font/resize acceptance remains separate from the actual AceGUI/Flow/ZIP checks.

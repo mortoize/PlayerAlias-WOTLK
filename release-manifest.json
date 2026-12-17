@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_PlayerAlias",
   "repository": "mortoize/PlayerAlias-WOTLK",
-  "version": "0.3.12-RC1",
-  "previous_version": "0.3.11-RC1",
+  "version": "0.3.12-RC2",
+  "previous_version": "0.3.12-RC1",
   "roots": [
     "ElvUI_PlayerAlias",
     "ElvUI_PlayerAlias_Documentation"
@@ -254,12 +254,12 @@
   "ci_dependencies": [
     {
       "repository": "mortoize/ElvUI",
-      "commit": "690863b950af8e8dbc40f799b5273ffed6795882",
+      "commit": "9ef2356d11283779c9fab5583c4fa99e3319e268",
       "directory": "_ElvUI7"
     }
   ],
   "dependency_addons": [],
-  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
+  "release_notes": "Loaded aliases: bound row buttons to complete visible slots, add a native scrollbar and use AceGUI resize callbacks with a stable viewport height. Preserve selection, search, paging and deletion guards. Reviewed core 2026.12.17-Mortoize-RC5; native review pending.",
   "previous_local_candidate": "0.3.8-RC4",
   "integration": {
     "required": true,
@@ -273,7 +273,7 @@
     "cohort": "2026.12.17-Mortoize-EC-RC1",
     "elvui_api": 1,
     "elvui_native_version": "7.01",
-    "source_commit": "690863b950af8e8dbc40f799b5273ffed6795882",
+    "source_commit": "9ef2356d11283779c9fab5583c4fa99e3319e268",
     "preferred_capabilities": {
       "optionsNavigation": 1
     }

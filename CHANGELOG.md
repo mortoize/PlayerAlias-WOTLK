@@ -1,3 +1,9 @@
+## 0.3.12-RC2 - 2026-12-17
+
+- Fix Loaded aliases resizing through the real AceGUI OnWidthSet/OnHeightSet callbacks.
+- Reuse only complete visible row slots; prevent hover/click outside the list and outer EC viewport.
+- Add a scrollbar and row-aligned wheel scrolling. Preserve selection, source data and deletion guards.
+
 ## 0.3.12-RC1 - 2026-12-17
 
 - Adapt EC navigation and topic pages to ElvUI 7; retain setting owners and operational controls.

@@ -2,21 +2,27 @@ local _, A = ...
 local E = A.E
 local kind = 'MortoizePlayerAliasList'
 
--- A single-select AceConfig control. Rows are owned by this widget and clipped
--- by its ScrollFrame; the native EC leaf owns the surrounding page scroll.
+-- Only visible, complete row slots have keys and active mouse handlers. Native
+-- ScrollFrame clipping alone does not bound child button hit regions on 3.3.5.
 function A:AliasListControl()
  local gui = E and E.Libs and E.Libs.AceGUI or (LibStub and LibStub('AceGUI-3.0', true))
  if not (gui and gui.RegisterWidgetType and gui.RegisterAsWidget) then return end
- if not gui:GetWidgetVersion(kind) then
+ if (gui:GetWidgetVersion(kind) or 0) < 2 then
   gui:RegisterWidgetType(kind, function()
    local frame = CreateFrame('Frame', nil, UIParent)
-   frame:SetHeight(240)
    if frame.SetTemplate then frame:SetTemplate('Transparent') end
-   local scroll = CreateFrame('ScrollFrame', nil, frame)
-   scroll:SetPoint('TOPLEFT', 4, -26);scroll:SetPoint('BOTTOMRIGHT', -4, 4)
-   local content = CreateFrame('Frame', nil, scroll);scroll:SetScrollChild(content)
-   local widget = {type=kind,frame=frame,scroll=scroll,content=content,rows={},values={},order={},offset=0}
+   local viewport = CreateFrame('Frame', nil, frame)
+   local bar = CreateFrame('Slider', nil, frame)
+   bar:SetOrientation('VERTICAL');bar:SetWidth(12)
+   bar:SetPoint('TOPRIGHT',-4,-32);bar:SetPoint('BOTTOMRIGHT',-4,4)
+   bar:SetMinMaxValues(0,0);bar:SetValueStep(1);bar:SetValue(0)
+   local thumb=bar:CreateTexture(nil,'OVERLAY');thumb:SetTexture(1,.82,0,.85);thumb:SetSize(12,24);bar:SetThumbTexture(thumb)
+   bar:SetBackdrop({bgFile='Interface\\Buttons\\WHITE8X8'});bar:SetBackdropColor(0,0,0,.4)
+   local widget={type=kind,frame=frame,scroll=viewport,content=viewport,scrollbar=bar,rows={},values={},order={},offset=0}
    frame.obj=widget
+   local function hideTooltip(row)
+    if GameTooltip:GetOwner()==row then GameTooltip:Hide() end
+   end
    local function label(parent)
     local text=parent:CreateFontString(nil,'OVERLAY','GameFontHighlightSmall')
     if text.FontTemplate then text:FontTemplate() end
@@ -25,85 +31,126 @@ function A:AliasListControl()
     return text
    end
    widget.headers={label(frame),label(frame),label(frame)}
+   function widget:AcceptMouse(row)
+    if self.disabled or not row.key or not row:IsShown() then return false end
+    if MouseIsOver then
+     if not MouseIsOver(viewport) then return false end
+     local parent=self.frame:GetParent()
+     for _=1,12 do
+      if not parent then break end
+      local owner=parent.obj
+      if owner and owner.type=='ScrollFrame' and owner.scrollframe and not MouseIsOver(owner.scrollframe) then return false end
+      parent=parent:GetParent()
+     end
+    end
+    return true
+   end
+   function widget:RefreshRows()
+    if not self.capacity then return end
+    self.maximum=math.max(0,#self.order-self.capacity)
+    self.offset=math.max(0,math.min(math.floor(self.offset+.5),self.maximum))
+    for i=1,self.capacity do
+     local row=self.rows[i]
+     if not row then
+      row=CreateFrame('Button',nil,viewport);self.rows[i]=row
+      row:SetHighlightTexture('Interface\\QuestFrame\\UI-QuestTitleHighlight')
+      row.labels={label(row),label(row),label(row)}
+      row:SetScript('OnClick',function(button)if self:AcceptMouse(button) then self:Fire('OnValueChanged',button.key) end end)
+      row:SetScript('OnEnter',function(button)
+       if not self:AcceptMouse(button) then return end
+       GameTooltip:SetOwner(button,'ANCHOR_RIGHT');GameTooltip:AddLine(self.values[button.key] or '',1,1,1,true);GameTooltip:Show()
+      end)
+      row:SetScript('OnLeave',hideTooltip)
+      row:EnableMouseWheel(true);row:SetScript('OnMouseWheel',function(_,delta)self:MoveScroll(delta)end)
+     end
+     local key=self.order[self.offset+i]
+     if row.key~=key then hideTooltip(row) end
+     row.key=key;row:ClearAllPoints();row:SetHeight(self.rowHeight)
+     row:SetPoint('TOPLEFT',viewport,'TOPLEFT',0,-(i-1)*self.rowHeight)
+     row:SetPoint('TOPRIGHT',viewport,'TOPRIGHT',0,-(i-1)*self.rowHeight)
+     for n,text in ipairs(row.labels)do
+      if text.FontTemplate then text:FontTemplate()end
+      text:ClearAllPoints();text:SetPoint('LEFT',row,'LEFT',self.columns[n]+4,0);text:SetWidth(math.max(20,self.sizes[n]-12));text:SetHeight(self.textHeight)
+     end
+     if key then
+      row.labels[1]:SetText(A:DisplayName(key));row.labels[2]:SetText(A.records[key] or '')
+      row.labels[3]:SetText(A.sources[key]=='manual' and A.Translate('Manual','Kézi') or A.Translate('Automatic','Automatikus'))
+      row:Show();row:EnableMouse(not self.disabled)
+      if self.disabled then row:Disable()else row:Enable()end
+      if key==self.value then row:LockHighlight()else row:UnlockHighlight()end
+     else hideTooltip(row);row:Hide();row:Disable();row:EnableMouse(false)end
+    end
+    for i=self.capacity+1,#self.rows do local row=self.rows[i];hideTooltip(row);row.key=nil;row:Hide();row:Disable();row:EnableMouse(false)end
+    self.updatingBar=true;bar:SetMinMaxValues(0,self.maximum);bar:SetValue(self.offset);self.updatingBar=nil
+    if self.maximum>0 then bar:Show();if self.disabled then bar:Disable()else bar:Enable()end else bar:Hide()end
+   end
    function widget:Reflow()
-    local width=math.max(120,self.frame:GetWidth()-12)
-    local columns={0,width*.37,width*.74};local sizes={width*.37,width*.37,width*.26}
+    if self.reflowing then return end
+    self.reflowing=true
     local height=20
     for _,header in ipairs(self.headers)do
      if header.FontTemplate then header:FontTemplate()end
      height=math.max(height,math.ceil(header:GetStringHeight()))
     end
-    self.rowHeight=height+4
-    self.scroll:ClearAllPoints();self.scroll:SetPoint('TOPLEFT',4,-height-8);self.scroll:SetPoint('BOTTOMRIGHT',-4,4)
-    for i,header in ipairs(self.headers) do header:ClearAllPoints();header:SetPoint('TOPLEFT',self.frame,'TOPLEFT',columns[i]+8,-4);header:SetHeight(height);header:SetWidth(math.max(20,sizes[i]-12)) end
-    self.content:SetWidth(width);self.content:SetHeight(math.max(1,#self.order*self.rowHeight))
-    for index,row in ipairs(self.rows) do
-     row:ClearAllPoints();row:SetHeight(self.rowHeight);row:SetPoint('TOPLEFT',self.content,'TOPLEFT',0,-(index-1)*self.rowHeight);row:SetPoint('RIGHT',self.content,'RIGHT',0,0)
-     for i,text in ipairs(row.labels) do
-      if text.FontTemplate then text:FontTemplate()end
-      text:ClearAllPoints();text:SetPoint('LEFT',row,'LEFT',columns[i]+4,0);text:SetHeight(height);text:SetWidth(math.max(20,sizes[i]-12))
-     end
+    self.textHeight=height;self.rowHeight=height+4
+    local available=math.max(0,self.frame:GetHeight()-height-12)
+    self.capacity=math.min(20,math.floor(available/self.rowHeight))
+    local scrolling=#self.order>self.capacity
+    local width=math.max(80,self.frame:GetWidth()-(scrolling and 28 or 12))
+    self.columns={0,width*.37,width*.74};self.sizes={width*.37,width*.37,width*.26}
+    viewport:ClearAllPoints();viewport:SetPoint('TOPLEFT',4,-height-8);viewport:SetSize(width,self.capacity*self.rowHeight)
+    bar:SetPoint('TOPRIGHT',-4,-height-8)
+    for i,header in ipairs(self.headers)do
+     header:ClearAllPoints();header:SetPoint('TOPLEFT',self.frame,'TOPLEFT',self.columns[i]+8,-4);header:SetHeight(height);header:SetWidth(math.max(20,self.sizes[i]-12))
     end
-    self.offset=math.max(0,math.min(self.offset,math.max(0,self.content:GetHeight()-self.scroll:GetHeight())))
-    self.scroll:SetVerticalScroll(self.offset)
+    self:RefreshRows();self.reflowing=nil
    end
-   function widget:SetList(values, sorting)
+   function widget:FitHeight()
+    -- Use the owning ScrollFrame's viewport, never its auto-sized content.
+    local parent=self.frame:GetParent();local available
+    for _=1,12 do
+     if not parent then break end
+     local owner=parent.obj
+     if owner and owner.type=='ScrollFrame'and owner.scrollframe then available=owner.scrollframe:GetHeight();break end
+     parent=parent:GetParent()
+    end
+    local height=available and available>0 and math.max(140,math.min(520,available-170))or 360
+    if self.frame:GetHeight()~=height then self:SetHeight(height)end
+   end
+   function widget:OnWidthSet()self:FitHeight();self:Reflow()end
+   function widget:OnHeightSet()self:Reflow()end
+   function widget:MoveScroll(delta)
+    self.offset=self.offset-delta*2;self:RefreshRows()
+   end
+   function widget:SetList(values,sorting)
     self.values=values or {};self.order={}
-    if sorting then for _,key in ipairs(sorting) do if self.values[key] then self.order[#self.order+1]=key end end
-    else for key in pairs(self.values) do self.order[#self.order+1]=key end;table.sort(self.order,function(a,b)return tostring(a):lower()<tostring(b):lower()end) end
-    for i,key in ipairs(self.order) do
-     local row=self.rows[i]
-     if not row then
-      row=CreateFrame('Button',nil,self.content);self.rows[i]=row
-      row:SetHeight(22);row:SetPoint('TOPLEFT',self.content,'TOPLEFT',0,-(i-1)*22);row:SetPoint('RIGHT',self.content,'RIGHT',0,0)
-      row:SetHighlightTexture('Interface\\QuestFrame\\UI-QuestTitleHighlight')
-      row.labels={label(row),label(row),label(row)}
-      row:SetScript('OnClick',function(button)if not self.disabled then self:Fire('OnValueChanged',button.key) end end)
-      row:SetScript('OnEnter',function(button)
-       GameTooltip:SetOwner(button,'ANCHOR_RIGHT');GameTooltip:AddLine(self.values[button.key] or '',1,1,1,true);GameTooltip:Show()
-      end)
-      row:SetScript('OnLeave',function(button)if GameTooltip:GetOwner()==button then GameTooltip:Hide() end end)
-     end
-     row.key=key;row.labels[1]:SetText(A:DisplayName(key));row.labels[2]:SetText(A.records[key] or '')
-     row.labels[3]:SetText(A.sources[key]=='manual' and A.Translate('Manual','Kézi') or A.Translate('Automatic','Automatikus'))
-     row:Show()
-    end
-    for i=#self.order+1,#self.rows do self.rows[i].key=nil;self.rows[i]:Hide() end
-    self:Reflow();self:SetValue(self.value);self:SetDisabled(self.disabled)
+    if sorting then for _,key in ipairs(sorting)do if self.values[key]then self.order[#self.order+1]=key end end
+    else for key in pairs(self.values)do self.order[#self.order+1]=key end;table.sort(self.order,function(a,b)return tostring(a):lower()<tostring(b):lower()end)end
+    self:Reflow()
    end
-   function widget:SetValue(value)
-    self.value=value
-    for _,row in ipairs(self.rows) do
-     if row.key and row.key==value then row:LockHighlight() else row:UnlockHighlight() end
-    end
-   end
+   function widget:SetValue(value)self.value=value;self:RefreshRows()end
    function widget:SetLabel(value)self.label=value end
    function widget:SetMultiselect()end
    function widget:SetDisabled(value)
     self.disabled=value;self.frame:SetAlpha(value and .5 or 1)
-    for _,row in ipairs(self.rows) do if value then row:Disable() else row:Enable() end end
+    if value then for _,row in ipairs(self.rows)do hideTooltip(row)end end
+    self:RefreshRows()
    end
    function widget:OnAcquire()
-    self.offset=0;self.value=nil;self:SetDisabled(false);self.frame:SetHeight(240)
+    self.offset=0;self.value=nil;self.disabled=false;self.frame:SetAlpha(1);self:SetHeight(360)
     self.headers[1]:SetText(A.Translate('Character','Karakter'));self.headers[2]:SetText('Main / alias');self.headers[3]:SetText(A.Translate('Source','Forrás'))
+    self:Reflow()
    end
    function widget:OnRelease()
     self.values={};self.order={};self.value=nil;self.offset=0
-    for _,row in ipairs(self.rows) do
-     if GameTooltip:GetOwner()==row then GameTooltip:Hide() end
-     row.key=nil;row:Hide()
-    end
+    for _,row in ipairs(self.rows)do hideTooltip(row);row.key=nil;row:Hide();row:Disable();row:EnableMouse(false)end
+    bar:Hide()
    end
-   frame:SetScript('OnSizeChanged',function()widget:Reflow()end)
-   frame:SetScript('OnShow',function()
-    local parent=frame:GetParent();local available=parent and parent:GetHeight() or 420
-    frame:SetHeight(math.max(120,math.min(240,available-180)));widget:Reflow()
-   end)
-   scroll:EnableMouseWheel(true);scroll:SetScript('OnMouseWheel',function(_,delta)
-    widget.offset=math.max(0,math.min(widget.offset-delta*(widget.rowHeight or 24)*2,math.max(0,content:GetHeight()-scroll:GetHeight())));scroll:SetVerticalScroll(widget.offset)
-   end)
+   frame:SetScript('OnShow',function()widget:FitHeight();widget:Reflow()end)
+   bar:SetScript('OnValueChanged',function(_,value)if not widget.updatingBar then widget.offset=value;widget:RefreshRows()end end)
+   for _,target in ipairs({viewport,bar})do target:EnableMouseWheel(true);target:SetScript('OnMouseWheel',function(_,delta)widget:MoveScroll(delta)end)end
    return gui:RegisterAsWidget(widget)
-  end,1)
+  end,2)
  end
  return kind
 end
